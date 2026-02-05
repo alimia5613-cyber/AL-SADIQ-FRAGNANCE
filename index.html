@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title> الصادق للعطور | AL SADIQ FRAGRANCES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #AA8C2C;
+            --deep-black: #050505;
+            --rich-burgundy: #1a0a0a;
+        }
+        
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Montserrat', 'Noto Naskh Arabic', sans-serif;
+            background-color: var(--deep-black);
+            color: #f5f5f5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .font-arabic {
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+        }
+        
+        .text-gold {
+            color: var(--gold-primary);
+        }
+        
+        .bg-gold {
+            background-color: var(--gold-primary);
+        }
+        
+        .border-gold {
+            border-color: var(--gold-primary);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--deep-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 3px;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 50%, #AA8C2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glass Effect */
+        .glass {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        
+        .glass-strong {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(-2deg); }
+        }
+        .animate-float-delayed {
+            animation: float-delayed 8s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        /* Shimmer Effect */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        
+        /* Page Transitions */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Product Card Hover */
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.15);
+        }
+        .product-card:active {
+            transform: scale(0.98);
+        }
+        
+        /* Image Hover Zoom */
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover .img-zoom {
+            transform: scale(1.1);
+        }
+        
+        /* Navigation Link Effect */
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--deep-black);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--gold-primary);
+            color: black;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Size Selector */
+        .size-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .size-btn.active {
+            background: var(--gold-primary);
+            color: black;
+            border-color: var(--gold-primary);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .size-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .size-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Islamic Pattern */
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='%23D4AF37' stroke-opacity='0.03' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .mobile-full {
+                width: 100vw;
+                margin-left: calc(-50vw + 50%);
+            }
+            .text-responsive {
+                font-size: clamp(2rem, 8vw, 4rem);
+            }
+            .touch-manipulation {
+                touch-action: manipulation;
+            }
+        }
+        
+        /* Premium Button Effects */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        .btn-premium:hover::after {
+            transform: translateX(100%);
+        }
+        
+        /* Parallax Container */
+        .parallax-wrapper {
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Image Container */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+        .image-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Stagger Children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .stagger-children.active > *:nth-child(1) { animation: fadeInUp 0.6s 0.1s forwards; }
+        .stagger-children.active > *:nth-child(2) { animation: fadeInUp 0.6s 0.2s forwards; }
+        .stagger-children.active > *:nth-child(3) { animation: fadeInUp 0.6s 0.3s forwards; }
+        .stagger-children.active > *:nth-child(4) { animation: fadeInUp 0.6s 0.4s forwards; }
+        .stagger-children.active > *:nth-child(5) { animation: fadeInUp 0.6s 0.5s forwards; }
+        .stagger-children.active > *:nth-child(6) { animation: fadeInUp 0.6s 0.6s forwards; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Gold Glow */
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+        
+        /* Horizontal Scroll for Mobile */
+        .horizontal-scroll {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 1rem;
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .horizontal-scroll > * {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        
+        /* Premium Card Gradient */
+        .card-gradient {
+            background: linear-gradient(180deg, rgba(30,30,30,0.8) 0%, rgba(10,10,10,0.95) 100%);
+        }
+
+        /* Profile Image Styles */
+        .profile-image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 3px solid var(--gold-primary);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Image Upload Zone */
+        .upload-zone {
+            border: 2px dashed rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .upload-zone:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+        }
+        .upload-zone.dragover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body class="islamic-pattern">
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="text-center px-4">
+            <div class="font-arabic text-6xl md:text-8xl gradient-text mb-2 tracking-widest animate-pulse">الصادق</div>
+            <div class="font-display text-2xl md:text-3xl gradient-text mb-6 tracking-[0.4em]">AL SADIQ</div>
+            <div class="w-40 h-0.5 bg-gray-800 mx-auto overflow-hidden rounded-full">
+                <div class="h-full bg-gold w-0 transition-all duration-1000 ease-out" id="loader-bar"></div>
+            </div>
+            <p class="text-gray-500 text-xs mt-4 tracking-widest uppercase">Luxury Fragrances</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 glass border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <div class="cursor-pointer touch-manipulation" onclick="showPage('home')">
+                <div class="font-arabic text-xl md:text-2xl gradient-text tracking-widest leading-none">الصادق</div>
+                <div class="font-display text-[10px] md:text-xs tracking-[0.2em] text-gold/80 mt-1">AL SADIQ FRAGRANCES</div>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <span class="nav-link text-xs tracking-[0.2em] uppercase hover:text-gold transition-colors active" onclick="showPage('home')" data-page="home">Home</span>
+                <span class="nav-link text-xs tracking-[0.2em] uppercase hover:text-gold transition-colors" onclick="showPage('products')" data-page="products">Collection</span>
+                <span class="nav-link text-xs tracking-[0.2em] uppercase hover:text-gold transition-colors" onclick="showPage('about')" data-page="about">About</span>
+                <span class="nav-link text-xs tracking-[0.2em] uppercase hover:text-gold transition-colors" onclick="showPage('contact')" data-page="contact">Contact</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button class="relative p-2 hover:text-gold transition-colors touch-manipulation" onclick="showPage('cart')">
+                    <svg class="w-5 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-count" style="display: none;">0</span>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 touch-manipulation" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] glass-strong md:hidden">
+        <div class="p-6 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-12">
+                <div class="font-arabic text-2xl gradient-text">الصادق</div>
+                <button onclick="toggleMobileMenu()" class="p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-6 text-center">
+                <span class="text-2xl font-display tracking-widest uppercase py-4 border-b border-white/10" onclick="showPage('home'); toggleMobileMenu();">Home</span>
+                <span class="text-2xl font-display tracking-widest uppercase py-4 border-b border-white/10" onclick="showPage('products'); toggleMobileMenu();">Collection</span>
+                <span class="text-2xl font-display tracking-widest uppercase py-4 border-b border-white/10" onclick="showPage('about'); toggleMobileMenu();">About</span>
+                <span class="text-2xl font-display tracking-widest uppercase py-4 border-b border-white/10" onclick="showPage('contact'); toggleMobileMenu();">Contact</span>
+            </div>
+            <div class="mt-auto text-center pb-8">
+                <p class="text-gold/60 text-sm tracking-widest">AL SADIQ FRAGRANCES</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active pt-16 md:pt-24">
+        <!-- Hero Section -->
+        <section class="relative min-h-[95vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-90"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.12)_0%,_transparent_70%)]"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-20 left-10 w-32 h-32 border border-gold/10 rounded-full animate-float opacity-20"></div>
+                <div class="absolute bottom-40 right-10 w-48 h-48 border border-gold/10 rounded-full animate-float-delayed opacity-20"></div>
+                <div class="absolute top-1/2 left-1/4 w-2 h-2 bg-gold/30 rounded-full animate-pulse"></div>
+                <div class="absolute top-1/3 right-1/3 w-1 h-1 bg-gold/50 rounded-full animate-pulse delay-75"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="space-y-6 md:space-y-8 text-center md:text-left order-2 md:order-1">
+                    <div class="space-y-4 reveal active">
+                        <p class="text-gold/80 tracking-[0.4em] text-xs uppercase font-medium">Welcome to Al Sadiq</p>
+                        <h1 class="font-arabic text-5xl sm:text-6xl md:text-7xl lg:text-8xl gradient-text leading-tight text-responsive">الصادق</h1>
+                        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight">
+                            Pure Attar <br>
+                            <span class="gradient-text italic font-light">By Sadiq</span>
+                        </h2>
+                        <p class="text-gray-400 text-base md:text-lg max-w-md leading-relaxed mx-auto md:mx-0 font-light">
+                            Assalamu Alaikum! I'm Sadiq, curating the finest pure attar oils from the heart of tradition. Experience authentic fragrances that transcend time.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start reveal active">
+                        <button onclick="showPage('products')" class="btn-premium px-8 py-4 bg-gold text-black font-medium tracking-widest uppercase hover:bg-white transition-all duration-300 text-sm touch-manipulation">
+                            Explore Collection
+                        </button>
+                        <button onclick="showPage('about')" class="px-8 py-4 border border-white/20 text-white tracking-widest uppercase hover:border-gold hover:text-gold transition-all duration-300 text-sm touch-manipulation">
+                            Our Story
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 reveal active">
+                        <div class="text-center md:text-left">
+                            <div class="font-display text-2xl text-gold">100%</div>
+                            <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Pure Oils</div>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <div class="font-display text-2xl text-gold">6+</div>
+                            <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Premium Scents</div>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <div class="font-display text-2xl text-gold">24h</div>
+                            <div class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Long Lasting</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative h-[400px] md:h-[600px] flex items-center justify-center order-1 md:order-2">
+                    <div class="absolute inset-0 bg-gradient-radial from-gold/20 to-transparent rounded-full blur-3xl animate-pulse"></div>
+                    <div class="relative z-10 animate-float w-full max-w-sm mx-auto">
+                        <div class="aspect-[3/4] rounded-2xl border border-gold/20 bg-gradient-to-b from-gray-900/80 to-black/90 backdrop-blur-xl flex items-center justify-center relative overflow-hidden shadow-2xl gold-glow">
+                            <div class="absolute inset-0 shimmer"></div>
+                            <div class="text-center space-y-6 p-8">
+                                <div class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full border-2 border-gold/40 flex items-center justify-center bg-black/40 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-gold/20 to-transparent"></div>
+                                    <span class="font-arabic text-6xl md:text-7xl text-gold relative z-10">عطر</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <p class="text-gold/80 tracking-[0.5em] text-xs font-arabic uppercase">نقي العطر</p>
+                                    <div class="w-16 h-px bg-gold/30 mx-auto"></div>
+                                    <p class="text-white/60 text-xs tracking-widest uppercase">Est. 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+                <svg class="w-6 h-6 text-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Featured Collection Preview -->
+        <section class="py-16 md:py-24 bg-black/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12 md:mb-16 reveal">
+                    <p class="text-gold tracking-[0.3em] text-xs uppercase mb-3">Curated Selection</p>
+                    <h3 class="font-display text-3xl md:text-4xl text-white mb-4">Featured Fragrances</h3>
+                    <div class="w-24 h-px bg-gold/30 mx-auto"></div>
+                </div>
+                
+                <!-- Desktop Grid -->
+                <div class="hidden md:grid md:grid-cols-3 gap-6 stagger-children" id="featured-products">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <!-- Mobile Horizontal Scroll -->
+                <div class="md:hidden horizontal-scroll -mx-4" id="featured-products-mobile">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <div class="text-center mt-12 reveal">
+                    <button onclick="showPage('products')" class="btn-premium px-10 py-4 border border-gold/50 text-gold tracking-widest uppercase hover:bg-gold hover:text-black transition-all duration-300 text-sm inline-flex items-center gap-2 group">
+                        View All Collection
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-16 md:py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gold/5 to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <p class="text-gold tracking-[0.3em] text-xs uppercase mb-4">The Al Sadiq Difference</p>
+                        <h3 class="font-display text-3xl md:text-4xl text-white mb-6">Crafted for the<br>Discerning Individual</h3>
+                        <div class="space-y-6">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0 bg-black/50">
+                                    <span class="text-gold text-xl">✦</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">100% Alcohol Free</h4>
+                                    <p class="text-gray-400 text-sm leading-relaxed">Pure oil-based fragrances that last longer and smell richer than conventional perfumes.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0 bg-black/50">
+                                    <span class="text-gold text-xl">◈</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">Traditional Extraction</h4>
+                                    <p class="text-gray-400 text-sm leading-relaxed">Ancient methods meet modern luxury in every drop of our attars.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center flex-shrink-0 bg-black/50">
+                                    <span class="text-gold text-xl">◉</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">Premium Packaging</h4>
+                                    <p class="text-gray-400 text-sm leading-relaxed">Elegant bottles that reflect the luxury within, perfect for gifting or personal indulgence.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative reveal">
+                        <div class="aspect-square rounded-2xl border border-gold/20 bg-gradient-to-br from-gray-900 to-black p-8 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,_rgba(212,175,55,0.1)_0%,_transparent_50%)]"></div>
+                            <div class="text-center space-y-4 relative z-10">
+                                <div class="font-arabic text-6xl text-gold/20">الصادق</div>
+                                <div class="w-32 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent mx-auto"></div>
+                                <p class="text-gray-400 italic font-display text-lg">"Fragrance is the invisible accessory that completes your presence"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="products" class="page pt-20 md:pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 md:mb-16 space-y-4 reveal">
+                <p class="text-gold tracking-[0.3em] text-xs uppercase font-arabic">مجموعة العطور الفاخرة</p>
+                <h2 class="font-display text-3xl md:text-5xl gradient-text">The Collection</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">Pure, alcohol-free attar oils crafted for longevity and distinction. Each fragrance tells a story.</p>
+                <div class="w-24 h-px bg-gold/30 mx-auto mt-6"></div>
+            </div>
+
+            <!-- Admin Controls (Hidden by default, shown via console) -->
+            <div id="admin-controls" class="hidden mb-8 p-4 glass rounded-xl border border-gold/20">
+                <h3 class="text-gold mb-4 font-display text-lg">Add New Product</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <input type="text" id="new-product-name" placeholder="Product Name" class="bg-black/50 border border-white/10 rounded px-4 py-2 text-white text-sm">
+                    <input type="text" id="new-product-arabic" placeholder="Arabic Name" class="bg-black/50 border border-white/10 rounded px-4 py-2 text-white text-sm font-arabic">
+                    <input type="text" id="new-product-tag" placeholder="Tag (e.g., Bestseller)" class="bg-black/50 border border-white/10 rounded px-4 py-2 text-white text-sm">
+                    <input type="text" id="new-product-notes" placeholder="Notes (comma separated)" class="bg-black/50 border border-white/10 rounded px-4 py-2 text-white text-sm">
+                </div>
+                <textarea id="new-product-desc" placeholder="Description" rows="3" class="w-full bg-black/50 border border-white/10 rounded px-4 py-2 text-white text-sm mb-4"></textarea>
+                
+                <!-- Image Upload Zone -->
+                <div class="upload-zone rounded-lg p-8 text-center mb-4" id="image-upload-zone">
+                    <input type="file" id="product-image-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                    <div id="upload-placeholder">
+                        <svg class="w-12 h-12 mx-auto mb-2 text-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <p class="text-gray-400 text-sm">Click to upload product image or drag & drop</p>
+                        <p class="text-gray-600 text-xs mt-1">Supports: JPG, PNG, WebP</p>
+                    </div>
+                    <img id="image-preview" class="hidden max-h-48 mx-auto rounded-lg shadow-lg">
+                </div>
+                
+                <div class="flex gap-2">
+                    <button onclick="addNewProduct()" class="px-6 py-2 bg-gold text-black rounded text-sm font-medium hover:bg-white transition-colors">Add Product</button>
+                    <button onclick="toggleAdmin()" class="px-6 py-2 border border-white/20 text-white rounded text-sm hover:border-gold hover:text-gold transition-colors">Cancel</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 stagger-children" id="products-grid">
+                <!-- Products populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-gray-900 border border-gold/20 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl">
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-10 text-gray-400 hover:text-gold bg-black/50 rounded-full p-2 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <div id="modal-content" class="p-6 md:p-8">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="cart" class="page pt-20 md:pt-24 pb-20 min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 md:mb-12 reveal">
+                <h2 class="font-display text-3xl md:text-4xl gradient-text mb-2">Your Selection</h2>
+                <p class="text-gray-400 text-sm">Review your fragrances before checkout</p>
+            </div>
+
+            <div id="cart-items" class="space-y-4 mb-8">
+                <!-- Populated by JS -->
+            </div>
+
+            <div id="cart-empty" class="text-center py-16 md:py-20 hidden reveal">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full border border-gold/20 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-display text-xl text-white mb-2">Your cart awaits</h3>
+                <p class="text-gray-400 mb-6 text-sm">Discover our exquisite attar collection</p>
+                <button onclick="showPage('products')" class="btn-premium px-8 py-3 bg-gold text-black tracking-widest uppercase hover:bg-white transition-all text-sm">
+                    Browse Collection
+                </button>
+            </div>
+
+            <div id="cart-summary" class="glass p-6 rounded-xl border border-gold/10 hidden reveal">
+                <div class="flex justify-between items-center mb-6 text-xl border-b border-white/10 pb-4">
+                    <span class="text-gray-300 text-sm uppercase tracking-widest">Total Amount</span>
+                    <span class="font-display text-2xl text-gold" id="cart-total">PKR 0</span>
+                </div>
+                <button onclick="showCheckout()" class="w-full btn-premium py-4 bg-gold text-black font-bold tracking-widest uppercase hover:bg-white transition-all text-sm">
+                    Proceed to Checkout
+                </button>
+                <button onclick="showPage('products')" class="w-full mt-3 py-3 text-gray-400 text-xs uppercase tracking-widest hover:text-gold transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-md" onclick="closeCheckout()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-gray-900 border border-gold/20 rounded-2xl max-w-lg w-full relative my-8 shadow-2xl">
+                <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-gold z-10 bg-black/50 rounded-full p-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <div class="p-6 md:p-8">
+                    <h3 class="font-display text-2xl gradient-text mb-2 text-center">Complete Order</h3>
+                    <p class="text-center text-gray-400 text-sm mb-6">Fill in your details for delivery</p>
+                    
+                    <form id="checkout-form" class="space-y-4" onsubmit="submitOrder(event)">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Full Name *</label>
+                            <input type="text" name="name" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold focus:outline-none transition-colors text-sm" placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Phone Number *</label>
+                            <input type="tel" name="phone" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold focus:outline-none transition-colors text-sm" placeholder="03XX-XXXXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Complete Address *</label>
+                            <textarea name="address" required rows="3" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold focus:outline-none transition-colors text-sm resize-none" placeholder="House #, Street, Area, City"></textarea>
+                        </div>
+                        
+                        <div class="border-t border-white/10 pt-4 mt-6">
+                            <h4 class="text-gold mb-3 text-xs uppercase tracking-widest">Order Summary</h4>
+                            <div id="checkout-summary" class="space-y-2 text-sm text-gray-300 mb-4 max-h-32 overflow-y-auto">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-3">
+                                <span class="text-white font-medium text-sm">Total:</span>
+                                <span class="font-display text-xl text-gold" id="checkout-total">PKR 0</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-premium py-4 bg-green-600 text-white font-bold tracking-widest uppercase hover:bg-green-700 transition-all flex items-center justify-center gap-2 mt-6 rounded-lg text-sm">
+                            <span>Order via WhatsApp</span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page pt-20 md:pt-24 pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-arabic text-4xl md:text-5xl gradient-text mb-2">عن الصادق</h2>
+                <h3 class="font-display text-2xl text-white/80">About Al Sadiq</h3>
+                <div class="w-24 h-px bg-gold/30 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="glass p-6 md:p-12 rounded-2xl border border-gold/10 space-y-8 reveal">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <!-- Profile Image Section -->
+                    <div class="flex-shrink-0">
+                        <div class="profile-image-container w-40 h-40 md:w-48 md:h-48 relative group cursor-pointer" onclick="document.getElementById('profile-upload').click()">
+                            <img id="profile-image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&q=80" alt="Sadiq - Founder" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
+                                <span class="text-white text-xs uppercase tracking-widest">Change Photo</span>
+                            </div>
+                            <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="updateProfileImage(event)">
+                        </div>
+                        <p class="text-center text-gray-500 text-xs mt-3 uppercase tracking-widest">Click to update photo</p>
+                    </div>
+                    
+                    <div class="space-y-4 text-center md:text-left flex-1">
+                        <h4 class="font-display text-2xl text-gold">Assalamu Alaikum!</h4>
+                        <p class="text-gray-300 leading-relaxed text-sm md:text-base">
+                            I'm <strong class="text-gold">Sadiq</strong>, the founder of Al Sadiq Fragrances (الصادق للعطور). My journey into the world of fine perfumery began with a profound appreciation for traditional Islamic attars and a vision to bring pure, alcohol-free fragrances to discerning individuals.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed text-sm md:text-base">
+                            Every attar in our collection is meticulously selected for its exceptional quality, remarkable longevity, and authentic character. We believe fragrance transcends mere scent—it's a connection to heritage, spirituality, and personal distinction.
+                        </p>
+                        
+                        <!-- Social/Contact Info -->
+                        <div class="flex gap-4 justify-center md:justify-start pt-4">
+                            <a href="https://wa.me/923268569220" target="_blank" class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-black transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-white/10">
+                    <div class="text-center p-6 rounded-xl bg-white/5 border border-white/5 hover:border-gold/20 transition-colors">
+                        <div class="text-3xl mb-3">🕌</div>
+                        <h5 class="text-gold font-display text-lg mb-2">100% Pure</h5>
+                        <p class="text-gray-400 text-sm">Traditional alcohol-free attars of the highest purity</p>
+                    </div>
+                    <div class="text-center p-6 rounded-xl bg-white/5 border border-white/5 hover:border-gold/20 transition-colors">
+                        <div class="text-3xl mb-3">✨</div>
+                        <h5 class="text-gold font-display text-lg mb-2">Long Lasting</h5>
+                        <p class="text-gray-400 text-sm">Premium oils that endure from dawn to dusk</p>
+                    </div>
+                    <div class="text-center p-6 rounded-xl bg-white/5 border border-white/5 hover:border-gold/20 transition-colors">
+                        <div class="text-3xl mb-3">🤝</div>
+                        <h5 class="text-gold font-display text-lg mb-2">Trusted</h5>
+                        <p class="text-gray-400 text-sm">Serving with integrity and dedication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page pt-20 md:pt-24 pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-3xl md:text-4xl gradient-text mb-2">Get in Touch</h2>
+                <p class="text-gray-400 text-sm">Questions? We're here to assist you</p>
+            </div>
+
+            <div class="glass p-8 md:p-12 rounded-2xl border border-gold/10 text-center space-y-8 reveal">
+                <div class="w-20 h-20 mx-auto bg-gradient-to-br from-green-600 to-green-700 rounded-full flex items-center justify-center shadow-lg shadow-green-900/20">
+                    <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-display text-2xl text-white">WhatsApp Direct</h3>
+                    <p class="text-gray-400 text-sm">Connect with Sadiq for personalized recommendations</p>
+                </div>
+                <a href="https://wa.me/923268569220" target="_blank" class="inline-block btn-premium px-8 py-4 bg-green-600 text-white font-bold tracking-widest uppercase hover:bg-green-700 transition-all rounded-lg text-sm shadow-lg shadow-green-900/20">
+                    Start Conversation
+                </a>
+                <div class="pt-4 border-t border-white/10">
+                    <p class="text-gold font-arabic text-lg">+92 326 8569220</p>
+                    <p class="text-gray-500 text-xs mt-2 uppercase tracking-widest">Available 24/7</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-12 bg-black mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2 md:col-span-1 space-y-2">
+                    <div class="font-arabic text-2xl gradient-text">الصادق للعطور</div>
+                    <p class="text-gray-500 text-xs tracking-widest uppercase">Al Sadiq Fragrances</p>
+                    <p class="text-gray-600 text-xs mt-4 leading-relaxed">Pure attar oils for the modern connoisseur. Tradition meets elegance.</p>
+                </div>
+                <div>
+                    <h4 class="text-white uppercase tracking-widest text-[10px] mb-4 font-bold">Explore</h4>
+                    <ul class="space-y-2 text-gray-500 text-xs">
+                        <li><span class="hover:text-gold cursor-pointer transition-colors" onclick="showPage('home')">Home</span></li>
+                        <li><span class="hover:text-gold cursor-pointer transition-colors" onclick="showPage('products')">Collection</span></li>
+                        <li><span class="hover:text-gold cursor-pointer transition-colors" onclick="showPage('about')">About</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white uppercase tracking-widest text-[10px] mb-4 font-bold">Contact</h4>
+                    <ul class="space-y-2 text-gray-500 text-xs">
+                        <li class="flex items-center gap-2">
+                            <span>WhatsApp:</span>
+                            <span class="text-gold">+92 326 8569220</span>
+                        </li>
+                        <li>Sadiq - Founder</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white uppercase tracking-widest text-[10px] mb-4 font-bold">Pricing</h4>
+                    <ul class="space-y-2 text-gray-500 text-xs">
+                        <li class="flex justify-between"><span>3ml</span> <span class="text-gold">PKR 230</span></li>
+                        <li class="flex justify-between"><span>6ml</span> <span class="text-gold">PKR 600</span></li>
+                        <li class="flex justify-between"><span>12ml</span> <span class="text-gold">PKR 1000</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-xs">&copy; 2024 Al Sadiq Fragrances. All rights reserved.</p>
+                <div class="flex gap-4 text-[10px] text-gray-600 uppercase tracking-widest">
+                    <span>Pure • Premium • Personal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data with Images (using high-quality placeholder images)
+        let products = JSON.parse(localStorage.getItem('alsadiq_products')) || [
+            {
+                id: 1,
+                name: "HARARE",
+                arabicName: "هراري",
+                description: "Exotic African spices blended with precious sandalwood and golden amber. A warm, mysterious fragrance that commands attention and leaves a lasting impression of distant lands and ancient traditions.",
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: "Bestseller",
+                tagColor: "gold",
+                image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=800&fit=crop&q=80",
+                notes: ["Sandalwood", "Amber", "African Spices"]
+            },
+            {
+                id: 2,
+                name: "GUCCI FLORA",
+                arabicName: "غوتشي فلورا",
+                description: "Delicate peony and rose intertwined with fresh citrus notes and earthy patchouli. A fresh, feminine fragrance that embodies timeless elegance and graceful sophistication.",
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: "Floral",
+                tagColor: "pink",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=800&fit=crop&q=80",
+                notes: ["Peony", "Rose", "Citrus"]
+            },
+            {
+                id: 3,
+                name: "CREED AVENTUS",
+                arabicName: "كريد أفينتوس",
+                description: "Bold pineapple and birch blend with rich musk and oakmoss. The ultimate scent of success, power, and sophistication for the modern achiever who demands excellence.",
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: "Premium",
+                tagColor: "blue",
+                image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=800&fit=crop&q=80",
+                notes: ["Pineapple", "Birch", "Musk"]
+            },
+            {
+                id: 4,
+                name: "WHITE OUD",
+                arabicName: "العود الأبيض",
+                description: "Pure oud wood softened with white musk and creamy vanilla. A spiritual, creamy, and woody fragrance that uplifts the soul and calms the mind with its ethereal presence.",
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: "Rare",
+                tagColor: "gray",
+                image: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=800&fit=crop&q=80",
+                notes: ["Oud", "White Musk", "Vanilla"]
+            },
+            {
+                id: 5,
+                name: "AMBRE NOMADE",
+                arabicName: "عنبر نوماد",
+                description: "Rich amber resin wrapped in sweet benzoin and sacred incense. A nomadic, warm, and deeply sensual journey through ancient trade routes and mystical bazaars.",
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: "Oriental",
+                tagColor: "orange",
+                image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600&h=800&fit=crop&q=80",
+                notes: ["Amber", "Benzoin", "Incense"]
+            },
+            {
+                id: 6,
+                name: "AVENTUS",
+                arabicName: "أفينتوس",
+                description: "Smoky birch and blackcurrant meet sweet vanilla and ambergris. Bold, distinctive, and absolutely unforgettable signature scent for those who lead, not follow.",
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: "Classic",
+                tagColor: "purple",
+                image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=800&fit=crop&q=80",
+                notes: ["Blackcurrant", "Birch", "Vanilla"]
+            }
+        ];
+
+        // Cart State
+        let cart = JSON.parse(localStorage.getItem('alsadiq_cart')) || [];
+        let currentUploadedImage = null;
+
+        // Initialize
+        window.addEventListener('load', () => {
+            const loaderBar = document.getElementById('loader-bar');
+            loaderBar.style.width = '100%';
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                initScrollAnimations();
+            }, 1200);
+            
+            renderProducts();
+            renderFeatured();
+            updateCartCount();
+            loadProfileImage();
+            
+            // Setup image upload zone
+            setupImageUpload();
+        });
+
+        // Profile Image Functions
+        function updateProfileImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-image').src = e.target.result;
+                    localStorage.setItem('alsadiq_profile_image', e.target.result);
+                    showToast('Profile photo updated');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function loadProfileImage() {
+            const savedImage = localStorage.getItem('alsadiq_profile_image');
+            if (savedImage) {
+                document.getElementById('profile-image').src = savedImage;
+            }
+        }
+
+        // Image Upload Functions for Products
+        function setupImageUpload() {
+            const zone = document.getElementById('image-upload-zone');
+            const input = document.getElementById('product-image-input');
+            
+            zone.addEventListener('click', () => input.click());
+            
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('dragover');
+            });
+            
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('dragover');
+            });
+            
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    handleImageUpload({ target: { files: files } });
+                }
+            });
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUploadedImage = e.target.result;
+                    document.getElementById('upload-placeholder').classList.add('hidden');
+                    const preview = document.getElementById('image-preview');
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function toggleAdmin() {
+            const admin = document.getElementById('admin-controls');
+            admin.classList.toggle('hidden');
+        }
+
+        // Press Ctrl+Shift+A to toggle admin panel
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                toggleAdmin();
+            }
+        });
+
+        function addNewProduct() {
+            const name = document.getElementById('new-product-name').value;
+            const arabicName = document.getElementById('new-product-arabic').value;
+            const tag = document.getElementById('new-product-tag').value;
+            const notes = document.getElementById('new-product-notes').value.split(',').map(n => n.trim());
+            const desc = document.getElementById('new-product-desc').value;
+            
+            if (!name || !arabicName || !currentUploadedImage) {
+                showToast('Please fill all fields and upload an image');
+                return;
+            }
+            
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                arabicName: arabicName,
+                description: desc,
+                prices: { "3ml": 230, "6ml": 600, "12ml": 1000 },
+                tag: tag || "New",
+                tagColor: "gold",
+                image: currentUploadedImage,
+                notes: notes
+            };
+            
+            products.push(newProduct);
+            localStorage.setItem('alsadiq_products', JSON.stringify(products));
+            
+            // Reset form
+            document.getElementById('new-product-name').value = '';
+            document.getElementById('new-product-arabic').value = '';
+            document.getElementById('new-product-tag').value = '';
+            document.getElementById('new-product-notes').value = '';
+            document.getElementById('new-product-desc').value = '';
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('image-preview').classList.add('hidden');
+            currentUploadedImage = null;
+            
+            renderProducts();
+            renderFeatured();
+            showToast('Product added successfully');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('open');
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal, .stagger-children').forEach(el => observer.observe(el));
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.dataset.page === pageName) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Refresh cart if cart page
+            if(pageName === 'cart') {
+                renderCart();
+            }
+            
+            // Re-init animations for new page
+            setTimeout(initScrollAnimations, 100);
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card group cursor-pointer card-gradient border border-white/5 rounded-xl overflow-hidden touch-manipulation" onclick="openProductModal(${product.id})">
+                    <div class="relative h-64 md:h-80 overflow-hidden image-container">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover img-zoom opacity-90 group-hover:opacity-100" onerror="this.src='https://via.placeholder.com/600x800/1a1a1a/D4AF37?text=Al+Sadiq'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                        <div class="absolute top-3 right-3 z-10">
+                            <span class="text-[10px] text-${product.tagColor}-400 border border-${product.tagColor}-400/30 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm uppercase tracking-wider">${product.tag}</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <div class="flex gap-1 mb-2">
+                                ${product.notes.map(note => `<span class="text-[9px] bg-white/10 px-2 py-1 rounded text-gray-300 backdrop-blur-sm">${note}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-arabic text-xl text-gold mb-1">${product.arabicName}</h3>
+                                <h4 class="font-display text-sm text-white tracking-wider uppercase">${product.name}</h4>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-xs line-clamp-2 leading-relaxed">${product.description}</p>
+                        <div class="flex justify-between items-center pt-3 border-t border-white/10">
+                            <span class="text-gold font-bold text-sm">From PKR ${product.prices['3ml']}</span>
+                            <button class="text-gold text-xs uppercase tracking-widest hover:text-white transition-colors flex items-center gap-1 group/btn">
+                                View 
+                                <svg class="w-3 h-3 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Featured (First 3)
+        function renderFeatured() {
+            const container = document.getElementById('featured-products');
+            const mobileContainer = document.getElementById('featured-products-mobile');
+            const featured = products.slice(0, 3);
+            
+            // Desktop
+            container.innerHTML = featured.map(product => `
+                <div class="product-card group cursor-pointer glass border border-white/5 rounded-xl overflow-hidden touch-manipulation" onclick="openProductModal(${product.id})">
+                    <div class="relative h-48 overflow-hidden image-container">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover img-zoom opacity-80 group-hover:opacity-100" onerror="this.src='https://via.placeholder.com/600x800/1a1a1a/D4AF37?text=Al+Sadiq'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center bg-black/50 flex-shrink-0">
+                                <span class="font-arabic text-lg text-gold">${product.arabicName.charAt(0)}</span>
+                            </div>
+                            <div>
+                                <h4 class="font-arabic text-lg text-gold leading-none">${product.arabicName}</h4>
+                                <p class="text-white text-xs uppercase tracking-wider mt-1">${product.name}</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-xs line-clamp-2 mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center pt-3 border-t border-white/10">
+                            <span class="text-gold text-sm font-bold">PKR ${product.prices['3ml']} - ${product.prices['12ml']}</span>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-widest group-hover:text-gold transition-colors">View Details →</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Mobile
+            mobileContainer.innerHTML = featured.map(product => `
+                <div class="w-[280px] product-card group cursor-pointer glass border border-white/5 rounded-xl overflow-hidden touch-manipulation" onclick="openProductModal(${product.id})">
+                    <div class="relative h-40 overflow-hidden image-container">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://via.placeholder.com/600x800/1a1a1a/D4AF37?text=Al+Sadiq'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-arabic text-lg text-gold mb-1">${product.arabicName}</h4>
+                        <p class="text-white text-xs uppercase tracking-wider mb-2">${product.name}</p>
+                        <p class="text-gold text-sm font-bold">PKR ${product.prices['3ml']}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open Product Modal
+        let currentProduct = null;
+        let currentSize = '3ml';
+
+        function openProductModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            currentSize = '3ml';
+            
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <div class="relative h-64 md:h-[500px] rounded-xl overflow-hidden image-container">
+                        <img src="${currentProduct.image}" alt="${currentProduct.name}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/600x800/1a1a1a/D4AF37?text=Al+Sadiq'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="text-[10px] text-${currentProduct.tagColor}-400 border border-${currentProduct.tagColor}-400/30 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm uppercase tracking-wider">${currentProduct.tag}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-5 md:space-y-6 flex flex-col">
+                        <div>
+                            <h2 class="font-arabic text-3xl md:text-4xl text-gold mb-1">${currentProduct.arabicName}</h2>
+                            <h3 class="font-display text-xl md:text-2xl text-white uppercase tracking-wider">${currentProduct.name}</h3>
+                        </div>
+                        
+                        <div class="flex gap-2 flex-wrap">
+                            ${currentProduct.notes.map(note => `<span class="text-xs border border-gold/30 text-gold/80 px-3 py-1 rounded-full">${note}</span>`).join('')}
+                        </div>
+                        
+                        <p class="text-gray-300 leading-relaxed text-sm md:text-base">${currentProduct.description}</p>
+                        
+                        <div class="space-y-3">
+                            <label class="text-xs uppercase tracking-widest text-gray-400">Select Size</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                ${Object.entries(currentProduct.prices).map(([size, price]) => `
+                                    <button onclick="selectSize('${size}')" 
+                                        class="size-btn py-3 border border-white/20 rounded-lg text-xs md:text-sm ${size === currentSize ? 'active' : 'text-gray-300 hover:border-gold'} touch-manipulation">
+                                        <div class="font-bold mb-1">${size}</div>
+                                        <div class="text-[10px] opacity-80">PKR ${price}</div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-white/10 mt-auto">
+                            <div>
+                                <span class="text-gray-400 text-xs uppercase tracking-widest">Total Price</span>
+                                <div class="font-display text-2xl md:text-3xl text-gold" id="modal-price">PKR ${currentProduct.prices[currentSize]}</div>
+                            </div>
+                            <button onclick="addToCart()" class="btn-premium px-6 md:px-8 py-3 md:py-4 bg-gold text-black font-bold tracking-widest uppercase hover:bg-white transition-all text-sm touch-manipulation rounded-lg">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function selectSize(size) {
+            currentSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-gray-300');
+            });
+            event.target.closest('.size-btn').classList.add('active');
+            event.target.closest('.size-btn').classList.remove('text-gray-300');
+            document.getElementById('modal-price').textContent = `PKR ${currentProduct.prices[size]}`;
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Add to Cart
+        function addToCart() {
+            const existingItem = cart.find(item => item.id === currentProduct.id && item.size === currentSize);
+            
+            if(existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    arabicName: currentProduct.arabicName,
+                    size: currentSize,
+                    price: currentProduct.prices[currentSize],
+                    quantity: 1,
+                    image: currentProduct.image
+                });
+            }
+            
+            saveCart();
+            updateCartCount();
+            closeModal();
+            
+            // Show success toast
+            showToast(`${currentProduct.arabicName} added to cart`);
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-gold text-black px-6 py-3 rounded-full shadow-lg z-[200] text-sm font-medium animate-bounce';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Save Cart
+        function saveCart() {
+            localStorage.setItem('alsadiq_cart', JSON.stringify(cart));
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cart-count');
+            if(count > 0) {
+                badge.textContent = count;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Render Cart
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const emptyState = document.getElementById('cart-empty');
+            const summary = document.getElementById('cart-summary');
+            
+            if(cart.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                summary.classList.add('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            summary.classList.remove('hidden');
+            
+            let total = 0;
+            
+            container.innerHTML = cart.map((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="glass p-4 rounded-xl border border-white/5 flex items-center gap-4 reveal">
+                        <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 image-container">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/100x100/1a1a1a/D4AF37?text=Al+Sadiq'">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-arabic text-base text-gold truncate">${item.arabicName}</h4>
+                            <p class="text-white text-xs uppercase tracking-wider">${item.name} • ${item.size}</p>
+                            <p class="text-gray-400 text-xs mt-1">PKR ${item.price} × ${item.quantity}</p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <p class="font-display text-lg text-gold">PKR ${itemTotal}</p>
+                            <button onclick="removeFromCart(${index})" class="text-red-400 text-[10px] hover:text-red-300 mt-1 uppercase tracking-wider">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('cart-total').textContent = `PKR ${total}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        // Checkout
+        function showCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            const summary = document.getElementById('checkout-summary');
+            const total = document.getElementById('checkout-total');
+            
+            let orderTotal = 0;
+            summary.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                orderTotal += itemTotal;
+                return `
+                    <div class="flex justify-between text-xs py-1 border-b border-white/5 last:border-0">
+                        <span class="truncate mr-2">${item.arabicName} (${item.size}) ×${item.quantity}</span>
+                        <span class="flex-shrink-0">PKR ${itemTotal}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            total.textContent = `PKR ${orderTotal}`;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Submit Order to WhatsApp
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const address = formData.get('address');
+            
+            let orderDetails = `*New Order from Al Sadiq Fragrances*%0A%0A`;
+            orderDetails += `*Customer:* ${name}%0A`;
+            orderDetails += `*Phone:* ${phone}%0A`;
+            orderDetails += `*Address:* ${address}%0A%0A`;
+            orderDetails += `*Order Details:*%0A`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                orderDetails += `• ${item.arabicName} (${item.name}) - ${item.size} x${item.quantity} = PKR ${itemTotal}%0A`;
+            });
+            
+            orderDetails += `%0A*Total: PKR ${total}*%0A%0A`;
+            orderDetails += `_Jazakallah Khair!_`;
+            
+            const whatsappUrl = `https://wa.me/923268569220?text=${orderDetails}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Clear cart
+            cart = [];
+            saveCart();
+            updateCartCount();
+            closeCheckout();
+            showPage('home');
+            
+            showToast('Order sent! Check WhatsApp');
+        }
+
+        // Close modals on escape key
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') {
+                closeModal();
+                closeCheckout();
+            }
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('glass-strong');
+                navbar.classList.remove('glass');
+            } else {
+                navbar.classList.add('glass');
+                navbar.classList.remove('glass-strong');
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
